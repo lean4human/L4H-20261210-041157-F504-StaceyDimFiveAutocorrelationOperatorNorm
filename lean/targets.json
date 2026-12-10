@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-041157-F504-StaceyDimFiveAutocorrelationOperatorNorm",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\psi$ be a unit vector in $\\mathbb C^5$. For each of the six Weyl–Heisenberg mutually unbiased bases, indexed by $m\\in\\mathbb F_5\\cup\\{\\infty\\}$, let $p_{m,j}(\\psi)$ be the Born probability of outcome $j\\in\\mathbb F_5$ with the spectral labels specified below. Form the real $6\\times5$ matrix\n$$\nA(\\psi)_{m,k}=\\sum_{j\\in\\mathbb F_5}p_{m,j}(\\psi)\\,p_{m,j+k}(\\psi),\\qquad k\\in\\mathbb F_5.\n$$\nIs the following equality valid for every Weyl–Heisenberg Clifford unitary $U$ and every such $\\psi$?\n$$\n\\|A(U\\psi)\\|_{2\\to 2}=\\|A(\\psi)\\|_{2\\to 2}.\n$$\nHere $\\|\\cdot\\|_{2\\to 2}$ is the Euclidean operator norm from $\\mathbb R^5$ to $\\mathbb R^6$.",
+          "title": "Stacey’s question on Clifford invariance of the MUB autocorrelation operator norm in dimension five",
+          "value": "A magic monotone must be invariant under reversible Clifford operations. This instance tests that requirement for the Euclidean operator norm of the matrix of stabilizer-basis autocorrelations."
+        },
+        "zh": {
+          "statement": "设 $\\psi$ 为 $\\mathbb C^5$ 中的单位向量。六组 Weyl–Heisenberg 相互无偏基以 $m\\in\\mathbb F_5\\cup\\{\\infty\\}$ 编号。按下述谱标号，记第 $m$ 组基中测得结果 $j\\in\\mathbb F_5$ 的玻恩概率为 $p_{m,j}(\\psi)$。构造实 $6\\times5$ 矩阵\n$$\nA(\\psi)_{m,k}=\\sum_{j\\in\\mathbb F_5}p_{m,j}(\\psi)\\,p_{m,j+k}(\\psi),\\qquad k\\in\\mathbb F_5.\n$$\n问下式对每个 Weyl–Heisenberg Clifford 酉算符 $U$ 和每个这样的 $\\psi$ 是否成立。\n$$\n\\|A(U\\psi)\\|_{2\\to 2}=\\|A(\\psi)\\|_{2\\to 2}\n$$\n其中 $\\|\\cdot\\|_{2\\to 2}$ 是从 $\\mathbb R^5$ 到 $\\mathbb R^6$ 的欧几里得算子范数。",
+          "title": "Stacey 的五维相互无偏基自相关矩阵算子范数 Clifford 不变性问题",
+          "value": "魔性单调量须在可逆 Clifford 操作下保持不变。本题检验稳定子基自相关矩阵的欧几里得算子范数是否满足这一必要条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Blake C. Stacey"
+        ],
+        "locator": "§III, printed and PDF p. 5, Eq. (15) and the paragraph following it, from “Acting upon” through the claim about “any unitarily invariant norm”. The registered instance takes dimension five and the Euclidean operator norm.",
+        "path": "README.md",
+        "prior_credit": "Stacey defines the autocorrelation matrix and argues for Clifford invariance of its unitarily invariant norms in §III. TrureTuring refutes the dimension-five Euclidean operator-norm instance in D5.S3.Quantum.Information.StabilizerAutocorrelationNormRefutation.result at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+        "revision": "92e1b112bd88a71be86deccb19d4647d8eb22911",
+        "sha256": "620eb8fce62c5b8812e5be1c16f66416f56fa1d7a3982eb6cc73132ccea586e7"
+      },
+      "state": "preparing",
+      "target_digest": "6c51b467b97de71c80d5be1d032d5ee10bbbc4fee0f589aa064036a97c4e3a6f"
+    }
+  }
 }
