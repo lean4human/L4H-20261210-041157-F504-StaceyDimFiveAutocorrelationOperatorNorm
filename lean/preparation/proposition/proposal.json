@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\psi$ be a unit vector in $\\mathbb C^5$.",
+      "id": "normalized-pure-state",
+      "lean_fragment": "∀ (ψ : Fin 5 → ℂ), (∑ i, Complex.normSq (ψ i)) = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each of the six Weyl–Heisenberg mutually unbiased bases, indexed by $m\\in\\mathbb F_5\\cup\\{\\infty\\}$, let $p_{m,j}(\\psi)$ be the Born probability of outcome $j\\in\\mathbb F_5$ with the spectral labels specified below. Form the real $6\\times5$ matrix\n$$\nA(\\psi)_{m,k}=\\sum_{j\\in\\mathbb F_5}p_{m,j}(\\psi)\\,p_{m,j+k}(\\psi),\\qquad k\\in\\mathbb F_5.\n$$",
+      "id": "cyclic-autocorrelation",
+      "lean_fragment": "noncomputable def staceyAutocorr (ψ : Fin 5 → ℂ) : Matrix (Option (Fin 5)) (Fin 5) ℝ :=\n  fun m k => ∑ j, staceyProbability ψ m j * staceyProbability ψ m (j + k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\omega=e^{2\\pi i/5}$ and $\\tau=-e^{\\pi i/5}=\\omega^3$. In the computational basis, $X|j\\rangle=|j+1\\rangle$ and $Z|j\\rangle=\\omega^j|j\\rangle$. Set $D(p,q)=\\tau^{pq}X^pZ^q$ for $p,q\\in\\mathbb F_5$. Indices and outcome shifts are taken modulo $5$.",
+      "id": "displacement-conventions",
+      "lean_fragment": "noncomputable def staceyOmega : ℂ :=\n  Complex.exp (2 * Real.pi * Complex.I / ((5 : ℕ) : ℂ))\n\nnoncomputable def staceyTau : ℂ :=\n  -Complex.exp ((Real.pi : ℂ) * Complex.I / ((5 : ℕ) : ℂ))\n\ndef staceyShift : Matrix (ZMod 5) (ZMod 5) ℂ :=\n  Matrix.circulant (fun i => if i = 1 then 1 else 0)\n\nnoncomputable def staceyClock : Matrix (ZMod 5) (ZMod 5) ℂ :=\n  Matrix.diagonal (fun i => staceyOmega ^ i.val)\n\nnoncomputable def staceyDisplacement (p q : ZMod 5) : Matrix (ZMod 5) (ZMod 5) ℂ :=\n  staceyTau ^ (p.val * q.val) • (staceyShift ^ p.val * staceyClock ^ q.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The basis at $m=\\infty$ is the eigenbasis of $D(1,0)=X$ and the basis at finite $m$ is the eigenbasis of $D(m,1)$. In either basis, outcome $j$ is the eigenvalue $\\omega^j$.",
+      "id": "spectral-bases",
+      "lean_fragment": "noncomputable def staceyProjector (m : Option (Fin 5)) (j : Fin 5) :\n    Matrix (Fin 5) (Fin 5) ℂ :=\n  (1 / 5 : ℂ) • ∑ r : Fin 5, staceyOmega ^ ((-j * r : Fin 5).val) •\n    (match m with\n    | none => staceyDisplacement r 0\n    | some m => staceyDisplacement (m * r) r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With $P_{m,j}$ its spectral projector, $p_{m,j}(\\psi)=\\langle\\psi|P_{m,j}|\\psi\\rangle$.",
+      "id": "born-probabilities",
+      "lean_fragment": "noncomputable def staceyProbability (ψ : Fin 5 → ℂ) (m : Option (Fin 5)) (j : Fin 5) : ℝ :=\n  (star ψ ⬝ᵥ (staceyProjector m j *ᵥ ψ)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A Weyl–Heisenberg Clifford unitary is a unitary $U$ that normalizes the Weyl–Heisenberg group. Equivalently, each of $UXU^\\dagger$ and $UZU^\\dagger$ is a displacement $D(p,q)$ multiplied by a complex phase of modulus one.",
+      "id": "clifford-unitaries",
+      "lean_fragment": "def staceyIsClifford (U : Matrix (Fin 5) (Fin 5) ℂ) : Prop :=\n  Uᴴ * U = 1 ∧ U * Uᴴ = 1 ∧\n  (∃ (p q : Fin 5) (c : ℂ), ‖c‖ = 1 ∧ U * staceyShift * Uᴴ = c • staceyDisplacement p q) ∧\n  (∃ (p q : Fin 5) (c : ℂ), ‖c‖ = 1 ∧ U * staceyClock * Uᴴ = c • staceyDisplacement p q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\|\\cdot\\|_{2\\to 2}$ is the Euclidean operator norm from $\\mathbb R^5$ to $\\mathbb R^6$.",
+      "id": "euclidean-operator-norm",
+      "lean_fragment": "open scoped BigOperators ComplexConjugate Matrix.Norms.L2Operator",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the following equality valid for every Weyl–Heisenberg Clifford unitary $U$ and every such $\\psi$?\n$$\n\\|A(U\\psi)\\|_{2\\to 2}=\\|A(\\psi)\\|_{2\\to 2}.\n$$",
+      "id": "invariance-direction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (ψ : Fin 5 → ℂ), (∑ i, Complex.normSq (ψ i)) = 1 →\n    ∀ U, staceyIsClifford U → ‖staceyAutocorr (U *ᵥ ψ)‖ = ‖staceyAutocorr ψ‖",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-92e1b112bd88a71be86deccb19d4647d8eb22911",
+  "reading": {
+    "en": {
+      "contribution": "The frozen manuscript specifies the six spectral bases, the Born probabilities, and the Euclidean operator norm. The Lean proposition records the positive universal equality, so a theorem negating it can serve as its disproof.",
+      "credit": "Blake C. Stacey gives Eq. (15) and advances the general invariance claim on p. 5. TrureTuring issue #18928 fixes the five-dimensional Euclidean operator-norm instance. The pinned TrureTuring result is credited for the formal refutation.",
+      "motivation": "Stacey uses the cyclic autocorrelations of measurements in the Weyl–Heisenberg bases to propose a family of candidate magic monotones. Clifford invariance is the requirement tested by the registered dimension-five operator-norm instance.",
+      "statement": "Let $\\psi$ be a unit vector in $\\mathbb C^5$. For each of the six Weyl–Heisenberg mutually unbiased bases, indexed by $m\\in\\mathbb F_5\\cup\\{\\infty\\}$, let $p_{m,j}(\\psi)$ be the Born probability of outcome $j\\in\\mathbb F_5$ with the spectral labels specified below. Form the real $6\\times5$ matrix\n$$\nA(\\psi)_{m,k}=\\sum_{j\\in\\mathbb F_5}p_{m,j}(\\psi)\\,p_{m,j+k}(\\psi),\\qquad k\\in\\mathbb F_5.\n$$\nIs the following equality valid for every Weyl–Heisenberg Clifford unitary $U$ and every such $\\psi$?\n$$\n\\|A(U\\psi)\\|_{2\\to 2}=\\|A(\\psi)\\|_{2\\to 2}.\n$$\nHere $\\|\\cdot\\|_{2\\to 2}$ is the Euclidean operator norm from $\\mathbb R^5$ to $\\mathbb R^6$.",
+      "title": "Stacey’s question on Clifford invariance of the MUB autocorrelation operator norm in dimension five"
+    },
+    "zh": {
+      "contribution": "冻结原稿明确六组基的谱标号、玻恩概率和欧几里得算子范数，Lean 目标登记对单位向量和 Clifford 酉算符的全称等式。固定上游声明给出该等式的否定。",
+      "credit": "Blake C. Stacey 在论文第 5 页给出式（15）并提出一般不变性主张。TrureTuring issue #18928 确定五维欧几里得算子范数实例，形式化否证归于固定版本的 TrureTuring 声明。",
+      "motivation": "Stacey 以 Weyl–Heisenberg 相互无偏基的测量自相关构造候选魔性单调量。本题检验该构造的五维欧几里得算子范数是否满足 Clifford 不变性这一必要条件。",
+      "statement": "设 $\\psi$ 为 $\\mathbb C^5$ 中的单位向量。六组 Weyl–Heisenberg 相互无偏基以 $m\\in\\mathbb F_5\\cup\\{\\infty\\}$ 编号。按下述谱标号，记第 $m$ 组基中测得结果 $j\\in\\mathbb F_5$ 的玻恩概率为 $p_{m,j}(\\psi)$。构造实 $6\\times5$ 矩阵\n$$\nA(\\psi)_{m,k}=\\sum_{j\\in\\mathbb F_5}p_{m,j}(\\psi)\\,p_{m,j+k}(\\psi),\\qquad k\\in\\mathbb F_5.\n$$\n问下式对每个 Weyl–Heisenberg Clifford 酉算符 $U$ 和每个这样的 $\\psi$ 是否成立。\n$$\n\\|A(U\\psi)\\|_{2\\to 2}=\\|A(\\psi)\\|_{2\\to 2}\n$$\n其中 $\\|\\cdot\\|_{2\\to 2}$ 是从 $\\mathbb R^5$ 到 $\\mathbb R^6$ 的欧几里得算子范数。",
+      "title": "Stacey 的五维相互无偏基自相关矩阵算子范数 Clifford 不变性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-041157-F504-StaceyDimFiveAutocorrelationOperatorNorm",
+  "review_scope": {
+    "boundary_cases": "The infinity row, the finite zero slope, the zero outcome and shift, wraparound modulo five, basis states, and the identity Clifford are included by the stated definitions.",
+    "correspondence": {
+      "conclusion": "The Euclidean operator norm of A(Uψ) equals that of A(ψ) for each admissible pair. The frozen proposition retains this equality and the cited theorem supplies its negation.",
+      "correspondence": "Option (Fin 5) labels infinity and the five slopes, Fin 5 addition supplies the cyclic shift, and the L2 operator norm scope supplies the induced norm. Exact excerpts and Lean fragments for the eight obligations are paired below.",
+      "definitions": "§I Eqs. (2)–(3), §II Eq. (6) and its probability description, and §III Eq. (15) account for the displacement operators, bases, Born probabilities, and cyclic autocorrelation. The manuscript fixes the spectral labels and the induced Euclidean norm.",
+      "hypotheses": "The vector is normalized in complex dimension five. The matrix U is unitary and conjugates both Weyl generators to displacement operators up to unit phases.",
+      "reviewer": "site-review-ZSJfI6DABHM9-ETN0gb6QFNoqmBhf0oQmuO5kFf6m4s",
+      "scope": "The registered assertion is about pure states and the Euclidean operator norm in dimension five. The general norm family, the candidate monotonicity condition, and extremization by SIC fiducials have separate source coordinates.",
+      "source_statement": "Stacey, arXiv:2509.16819v1, §III p. 5, Eq. (15) and the following paragraph assert Clifford invariance for unitarily invariant norms. The registered test specializes that assertion as fixed in TrureTuring issue #18928."
+    },
+    "dependencies": "The frozen target imports Mathlib. Stacey’s p. 1 definition and pp. 2 and 5 formulas supply the source correspondence. The proposed disproof imports Target and the pinned TrureTuring declaration.",
+    "domains": "The vector space is complex dimension five, the autocorrelation matrix is real with domains of size six and five, and the unitary acts on the original complex vector space.",
+    "nonvacuity": "The pair e₀ and identity satisfies the premises. The fixed upstream declaration uses a different explicit normalized vector and the Fourier Clifford to violate the equality.",
+    "preparer": "site-publication-92e1b112bd88a71be86deccb19d4647d8eb22911",
+    "reviewer": "site-review-ZSJfI6DABHM9-ETN0gb6QFNoqmBhf0oQmuO5kFf6m4s",
+    "source_sha256": "620eb8fce62c5b8812e5be1c16f66416f56fa1d7a3982eb6cc73132ccea586e7",
+    "target_digest": "6c51b467b97de71c80d5be1d032d5ee10bbbc4fee0f589aa064036a97c4e3a6f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Blake C. Stacey"
+    ],
+    "locator": "§III, printed and PDF p. 5, Eq. (15) and the paragraph following it, from “Acting upon” through the claim about “any unitarily invariant norm”. The registered instance takes dimension five and the Euclidean operator norm.",
+    "path": "README.md",
+    "prior_credit": "Stacey defines the autocorrelation matrix and argues for Clifford invariance of its unitarily invariant norms in §III. TrureTuring refutes the dimension-five Euclidean operator-norm instance in D5.S3.Quantum.Information.StabilizerAutocorrelationNormRefutation.result at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+    "revision": "92e1b112bd88a71be86deccb19d4647d8eb22911",
+    "sha256": "620eb8fce62c5b8812e5be1c16f66416f56fa1d7a3982eb6cc73132ccea586e7"
+  },
+  "source_digest": "620eb8fce62c5b8812e5be1c16f66416f56fa1d7a3982eb6cc73132ccea586e7",
+  "sources": {
+    "README.md": {
+      "sha256": "620eb8fce62c5b8812e5be1c16f66416f56fa1d7a3982eb6cc73132ccea586e7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexConjugate Matrix.Norms.L2Operator\nopen Matrix\n\nnoncomputable def staceyOmega : ℂ :=\n  Complex.exp (2 * Real.pi * Complex.I / ((5 : ℕ) : ℂ))\n\nnoncomputable def staceyTau : ℂ :=\n  -Complex.exp ((Real.pi : ℂ) * Complex.I / ((5 : ℕ) : ℂ))\n\ndef staceyShift : Matrix (ZMod 5) (ZMod 5) ℂ :=\n  Matrix.circulant (fun i => if i = 1 then 1 else 0)\n\nnoncomputable def staceyClock : Matrix (ZMod 5) (ZMod 5) ℂ :=\n  Matrix.diagonal (fun i => staceyOmega ^ i.val)\n\nnoncomputable def staceyDisplacement (p q : ZMod 5) : Matrix (ZMod 5) (ZMod 5) ℂ :=\n  staceyTau ^ (p.val * q.val) • (staceyShift ^ p.val * staceyClock ^ q.val)\n\n/-- The spectral labels of the Weyl–Heisenberg bases, with none denoting infinity. -/\nnoncomputable def staceyProjector (m : Option (Fin 5)) (j : Fin 5) :\n    Matrix (Fin 5) (Fin 5) ℂ :=\n  (1 / 5 : ℂ) • ∑ r : Fin 5, staceyOmega ^ ((-j * r : Fin 5).val) •\n    (match m with\n    | none => staceyDisplacement r 0\n    | some m => staceyDisplacement (m * r) r)\n\nnoncomputable def staceyProbability (ψ : Fin 5 → ℂ) (m : Option (Fin 5)) (j : Fin 5) : ℝ :=\n  (star ψ ⬝ᵥ (staceyProjector m j *ᵥ ψ)).re\n\nnoncomputable def staceyAutocorr (ψ : Fin 5 → ℂ) : Matrix (Option (Fin 5)) (Fin 5) ℝ :=\n  fun m k => ∑ j, staceyProbability ψ m j * staceyProbability ψ m (j + k)\n\ndef staceyIsClifford (U : Matrix (Fin 5) (Fin 5) ℂ) : Prop :=\n  Uᴴ * U = 1 ∧ U * Uᴴ = 1 ∧\n  (∃ (p q : Fin 5) (c : ℂ), ‖c‖ = 1 ∧ U * staceyShift * Uᴴ = c • staceyDisplacement p q) ∧\n  (∃ (p q : Fin 5) (c : ℂ), ‖c‖ = 1 ∧ U * staceyClock * Uᴴ = c • staceyDisplacement p q)\n\n/-- Stacey's Eq. (15) with dimension five and the Euclidean operator norm. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (ψ : Fin 5 → ℂ), (∑ i, Complex.normSq (ψ i)) = 1 →\n    ∀ U, staceyIsClifford U → ‖staceyAutocorr (U *ᵥ ψ)‖ = ‖staceyAutocorr ψ‖\n",
+    "state": "preparing",
+    "target_digest": "6c51b467b97de71c80d5be1d032d5ee10bbbc4fee0f589aa064036a97c4e3a6f"
+  },
+  "target_id": "proposition"
+}

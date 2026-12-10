@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The coordinate vector e₀ and vectors with zero coordinates are included. The norm premise excludes the zero vector.",
+      "clause": "normalized-pure-state",
+      "conclusion": "The normalized vector is the common input to the before and after terms of the displayed equality.",
+      "definitions": "Complex.normSq is the squared modulus of a coordinate, so the sum equal to one gives precisely Euclidean normalization.",
+      "dependencies": "The state premise uses Fin 5 and Mathlib Complex.normSq. The paper identifies the state used in A at p. 5, Eq. (15).",
+      "hypotheses": "The paper specifies a pure state in the paragraph following Eq. (15). A unit representative is used for each pure state.",
+      "nonvacuity": "The computational basis vector e₀ has one unit entry and four zeros, so the restricted state domain is inhabited.",
+      "quantifiers": "The first binder ranges over every complex five-coordinate vector, and its premise restricts the comparison to each unit vector.",
+      "scope_and_credit": "The unit-vector convention expresses Stacey’s pure-state setting in the recorded dimension-five instance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Option (Fin 5) includes the row at infinity. The column k = 0 is the sum of squares, and Fin 5 addition wraps j+k modulo five.",
+      "clause": "cyclic-autocorrelation",
+      "conclusion": "The matrix has six rows and five columns. The identical row index m occurs in both factors and only the outcome shifts.",
+      "definitions": "The product of probabilities for j and j+k is the cyclic autocorrelation in Eq. (15). The codomain is real.",
+      "dependencies": "This clause uses the projectors and Born probabilities of the frozen definitions and Stacey’s p. 5 Eq. (15), with Eq. (6) providing the earlier sum.",
+      "hypotheses": "Each row uses the probabilities of one fixed spectral basis for the same pure input state, as in the defining paragraph.",
+      "nonvacuity": "All row and outcome domains are finite and inhabited, so Eq. (15) gives a matrix for every unit vector, including e₀.",
+      "quantifiers": "There is an entry for every row m and every shift k, and the entry sums over each of the five outcomes j.",
+      "scope_and_credit": "The autocorrelation construction belongs to Stacey. The dimensions are fixed by the registered specialization of the paper’s prime-dimensional context.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The fifth powers of the phases and generators are one. The formulas include the identity displacement at p=q=0 and the wrap from j=4 to j=0.",
+      "clause": "displacement-conventions",
+      "conclusion": "The formula in both languages gives the same displacement used for the Clifford conditions and the spectral projectors.",
+      "definitions": "The positive fifth root, odd-dimensional phase τ, cyclic forward shift, and diagonal clock implement the conventions of Eqs. (2) and (3).",
+      "dependencies": "The frozen target uses the Mathlib circulant and diagonal constructors. Pinned upstream lines 84–97 and 174–203 supply checks on the phase and entries.",
+      "hypotheses": "The ordered product is X to the power p followed by Z to the power q. The complex scalar is τ to the power pq.",
+      "nonvacuity": "The choices (1,0) and (0,1) produce X and Z and show that the displacement family includes the two normalizer generators.",
+      "quantifiers": "The two displacement indices range independently over residues modulo five, with representatives used for matrix and scalar powers.",
+      "scope_and_credit": "Stacey gives the shift, clock, and displacement in §I. The recorded fifth-root identity and circular indices specialize those definitions to five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case none represents the X basis, and some 0 represents the Z basis. The case j=0 selects the unit eigenvalue.",
+      "clause": "spectral-bases",
+      "conclusion": "The match on m selects the correct generator for each row. Weighting its powers by the negative exponent selects the positive eigenvalue stated in the manuscript.",
+      "definitions": "The Fourier projector is the average with weight ω to the power −jr on powers of X or D(m,1). These powers are D(r,0) and D(mr,r), respectively.",
+      "dependencies": "This uses the displacement convention in §I and the displacement-based bases in §II. The explicit labels follow the archive and upstream lines 47–53.",
+      "hypotheses": "The five-dimensional phase convention gives order-five generators and preserves the labeling by the eigenvalue ω to the power j.",
+      "nonvacuity": "The sixth row exists in addition to the five finite slopes. In the slope zero basis the computational basis vectors are clock eigenvectors.",
+      "quantifiers": "The row labels range over infinity and all five finite slopes. Each basis has one outcome label for every j in the residue field.",
+      "scope_and_credit": "Stacey specifies the WH construction and basis probabilities. The detailed slope choices and spectral labels are explicit conventions for the registered instance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Probability zero is allowed. For a basis vector in its own basis, its spectral outcome has probability one and the other four have probability zero.",
+      "clause": "born-probabilities",
+      "conclusion": "Taking the real part in Lean represents the real probability used in Eq. (15) without changing the value of the expectation.",
+      "definitions": "The conjugated coordinates of ψ form the bra, and the inner product with the projected ψ is the Born-rule expectation.",
+      "dependencies": "The expectation depends on the frozen projector, matrix action, conjugate dot product, and the Born probability description on pp. 2 and 5.",
+      "hypotheses": "The spectral projectors are Hermitian and the input is a unit vector, so their expectations are already real and give outcome probabilities.",
+      "nonvacuity": "For e₀ measured in the clock basis, the eigenvalue-one outcome occurs with probability one, giving a concrete admissible expectation.",
+      "quantifiers": "For each ψ, row m, and outcome j, the target takes a single projector expectation independent of the later choice of shift k.",
+      "scope_and_credit": "The paper describes pₘⱼ as the measurement probability. The frozen Born-rule formula makes this standard interpretation explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both X and Z are checked, including the identity-like residue choices in the displacement family. The criterion includes the identity Clifford.",
+      "clause": "clifford-unitaries",
+      "conclusion": "The two generator images therefore lie in the group, as do all conjugated products. Conjugation is injective, so its image in this finite group equals the group.",
+      "definitions": "The two adjoint product equations express unitarity. The two generator conditions express conjugation preserving the Weyl–Heisenberg group.",
+      "dependencies": "The normalizer definition appears in §I after Eq. (3), and the pinned generator formulation is at lines 63–67. At dimension five ZMod 5 reduces to Fin 5.",
+      "hypotheses": "Conjugation preserves fifth powers, so phases in the two generator equations must have fifth power one. Those scalar phases are central elements of the group.",
+      "nonvacuity": "The identity satisfies the predicate using the generator displacements. The pinned proof also certifies its Fourier unitary as Clifford.",
+      "quantifiers": "The conclusion ranges over every U satisfying the predicate. Each generator conjugation has its own independent phase and pair of displacement indices.",
+      "scope_and_credit": "Stacey provides the group definition. The archive and Lean express it through the displacement images of the two generators in dimension five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The map includes all six rows. A permutation of the six output coordinates is an isometry, as is a common permutation of the five input coordinates.",
+      "clause": "euclidean-operator-norm",
+      "conclusion": "The fixed operator norm is one of the unitarily invariant norms discussed after Eq. (15), so the equality tests the paper’s family-level claim in this case.",
+      "definitions": "The Euclidean operator norm is induced by the ℓ² norms on the five input coordinates and six output coordinates.",
+      "dependencies": "The norm depends on Mathlib Matrix.Norms.L2Operator and the dimensions of staceyAutocorr. The corresponding pinned scope is at line 27.",
+      "hypotheses": "The operator acts from the column-indexed space to the row-indexed space. The frozen scope selects the L2 operator norm on matrices.",
+      "nonvacuity": "The matrix for a computational basis vector contains a clock row with unit zero-shift entry, so the norm comparison involves a nonzero matrix.",
+      "quantifiers": "The norm applies to each of the two real six-by-five matrices associated with a normalized state and its Clifford transform.",
+      "scope_and_credit": "The Euclidean operator norm in dimension five is the instance fixed by the archive at TrureTuring issue #18928. Stacey’s text discusses the full norm family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifiers include U equal to the identity, where the equality holds, and the Fourier Clifford, which the fixed counterexample uses.",
+      "clause": "invariance-direction",
+      "conclusion": "The target is the positive equality after and before Clifford action. The upstream theorem result has type ¬ claim and gives the disproof direction.",
+      "definitions": "Matrix multiplication by a vector gives Uψ. Both terms use the same autocorrelation definition, dimension, and Euclidean operator norm.",
+      "dependencies": "The proposition corresponds to the passage beginning “Acting upon” after Eq. (15) and to pinned claim lines 70–72 and result lines 401–403.",
+      "hypotheses": "The target assumes exactly normalization and Weyl–Heisenberg Clifford membership for the two quantified objects.",
+      "nonvacuity": "The declared upstream witness has two nonzero coordinates of size one over square root two and satisfies the two premises with the Fourier matrix.",
+      "quantifiers": "The frozen proposition quantifies all ψ with norm squared one and all U that satisfy the Clifford predicate, in agreement with the registered test.",
+      "scope_and_credit": "Stacey advances the general invariance assertion. The archive fixes the particular five-dimensional test and credits TrureTuring with its formal disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dfe2f4e74b2fc6887e23a2226d0b6fb03e37bfb7b43cbef9ab6803cf02956742",
+  "repository": "lean4human/L4H-20261210-041157-F504-StaceyDimFiveAutocorrelationOperatorNorm",
+  "reviewer_operation": "site-review-ZSJfI6DABHM9-ETN0gb6QFNoqmBhf0oQmuO5kFf6m4s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight clauses account for normalization, the two displacement phases and generators, the six spectral bases, the Born expectation, the cyclic sum, the Clifford restriction, the Euclidean norm, and the positive universal equality. Stacey’s §I and §II supply the conventions that the §III passage after Eq. (15) uses. The English and Chinese publication fields present the same instance and the English text occurs verbatim in the frozen README. The archive fixes the dimension and norm and identifies the TrureTuring disproof. This source audit covers the fixed proposition and leaves admission and proof checking to the server and topic CI.",
+  "source_digest": "620eb8fce62c5b8812e5be1c16f66416f56fa1d7a3982eb6cc73132ccea586e7",
+  "target_id": "proposition"
+}
