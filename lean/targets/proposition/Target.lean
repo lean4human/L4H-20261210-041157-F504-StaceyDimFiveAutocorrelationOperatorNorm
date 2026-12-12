@@ -9,13 +9,13 @@ noncomputable def staceyOmega : ℂ :=
 noncomputable def staceyTau : ℂ :=
   -Complex.exp ((Real.pi : ℂ) * Complex.I / ((5 : ℕ) : ℂ))
 
-def staceyShift : Matrix (ZMod 5) (ZMod 5) ℂ :=
+def staceyShift : Matrix (Fin 5) (Fin 5) ℂ :=
   Matrix.circulant (fun i => if i = 1 then 1 else 0)
 
-noncomputable def staceyClock : Matrix (ZMod 5) (ZMod 5) ℂ :=
+noncomputable def staceyClock : Matrix (Fin 5) (Fin 5) ℂ :=
   Matrix.diagonal (fun i => staceyOmega ^ i.val)
 
-noncomputable def staceyDisplacement (p q : ZMod 5) : Matrix (ZMod 5) (ZMod 5) ℂ :=
+noncomputable def staceyDisplacement (p q : Fin 5) : Matrix (Fin 5) (Fin 5) ℂ :=
   staceyTau ^ (p.val * q.val) • (staceyShift ^ p.val * staceyClock ^ q.val)
 
 /-- The spectral labels of the Weyl–Heisenberg bases, with none denoting infinity. -/
