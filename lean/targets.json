@@ -24,6 +24,30 @@
           "value": "魔性单调量须在可逆 Clifford 操作下保持不变。本题检验稳定子基自相关矩阵的欧几里得算子范数是否满足这一必要条件。"
         }
       },
+      "review": {
+        "boundary_cases": "The infinity row, the finite zero slope, the zero outcome and shift, wraparound modulo five, basis states, and the identity Clifford are included by the stated definitions.",
+        "correspondence": {
+          "conclusion": "The Euclidean operator norm of A(Uψ) equals that of A(ψ) for each admissible pair. The frozen proposition retains this equality and the cited theorem supplies its negation.",
+          "correspondence": "The target uses Fin 5 for all residue indices and Option (Fin 5) for the five finite slopes and the infinity row. Finite addition implements the cyclic shift, and the L2 operator norm measures the map from the five columns to the six rows.",
+          "definitions": "§I Eqs. (2)–(3), §II Eq. (6) and its probability description, and §III Eq. (15) account for the displacement operators, bases, Born probabilities, and cyclic autocorrelation. The manuscript fixes the spectral labels and the induced Euclidean norm.",
+          "hypotheses": "The vector is normalized in complex dimension five. The matrix U is unitary and conjugates both Weyl generators to displacement operators up to unit phases.",
+          "reviewer": "site-review-Tmr7ggvSMY7NplY-tXbaUzNH7Fh2NhC9d3LjEssR1mo",
+          "scope": "It covers every pure state and Weyl–Heisenberg Clifford unitary in dimension five for the Euclidean operator norm with the documented spectral labels. The general permutation assertion and the subsequent candidate monotonicity and SIC extremality statements have their own positions in the paper.",
+          "source_statement": "After defining the autocorrelation matrix in Equation Fifteen, Stacey argues that every unitarily invariant norm is invariant under Clifford action. The registered question takes dimension five and the Euclidean operator norm, the case documented in Trureturing issue 18928."
+        },
+        "dependencies": "The frozen target imports Mathlib. Stacey’s p. 1 definition and pp. 2 and 5 formulas supply the source correspondence. The proposed disproof imports Target and the pinned TrureTuring declaration.",
+        "domains": "The vector space is complex dimension five, the autocorrelation matrix is real with domains of size six and five, and the unitary acts on the original complex vector space.",
+        "evidence": {
+          "audit_sha256": "1111cc6479ae101473d256c56b674f42f2d326c20eb5a5096167efd7077e7b01",
+          "owner_pull_request": 2,
+          "proposal_sha256": "063f25aa216b6ba26fdde5ca286b4b5af7d2afe62f4100159f44d7813597c6d4"
+        },
+        "nonvacuity": "The pair e₀ and identity satisfies the premises. The fixed upstream declaration uses a different explicit normalized vector and the Fourier Clifford to violate the equality.",
+        "preparer": "site-publication-72985da1e94d0492219bf69cf252d37a92f74971",
+        "reviewer": "site-review-Tmr7ggvSMY7NplY-tXbaUzNH7Fh2NhC9d3LjEssR1mo",
+        "source_sha256": "d4a2cbd99693832cef6e77a22293438c30ec4961c2995e7ae934b46182a496c9",
+        "target_digest": "b34d77b4b2d5da152f0470a1ce42a750b8e1dc92bfad561baaa352d5b4989ba6"
+      },
       "source": {
         "authors": [
           "Blake C. Stacey"
@@ -34,7 +58,7 @@
         "revision": "72985da1e94d0492219bf69cf252d37a92f74971",
         "sha256": "d4a2cbd99693832cef6e77a22293438c30ec4961c2995e7ae934b46182a496c9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b34d77b4b2d5da152f0470a1ce42a750b8e1dc92bfad561baaa352d5b4989ba6"
     }
   }
