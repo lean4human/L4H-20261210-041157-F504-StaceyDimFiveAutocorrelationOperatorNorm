@@ -31,11 +31,11 @@
         "locator": "§III, printed and PDF p. 5, Eq. (15) and the paragraph following it, from “Acting upon” through the claim about “any unitarily invariant norm”. The registered instance takes dimension five and the Euclidean operator norm.",
         "path": "README.md",
         "prior_credit": "Stacey defines the autocorrelation matrix and argues for Clifford invariance of its unitarily invariant norms in §III. TrureTuring refutes the dimension-five Euclidean operator-norm instance in D5.S3.Quantum.Information.StabilizerAutocorrelationNormRefutation.result at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
-        "revision": "92e1b112bd88a71be86deccb19d4647d8eb22911",
-        "sha256": "620eb8fce62c5b8812e5be1c16f66416f56fa1d7a3982eb6cc73132ccea586e7"
+        "revision": "72985da1e94d0492219bf69cf252d37a92f74971",
+        "sha256": "d4a2cbd99693832cef6e77a22293438c30ec4961c2995e7ae934b46182a496c9"
       },
       "state": "preparing",
-      "target_digest": "6c51b467b97de71c80d5be1d032d5ee10bbbc4fee0f589aa064036a97c4e3a6f"
+      "target_digest": "b34d77b4b2d5da152f0470a1ce42a750b8e1dc92bfad561baaa352d5b4989ba6"
     }
   }
 }
